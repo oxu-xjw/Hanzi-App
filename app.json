@@ -2,7 +2,7 @@
   "expo": {
     "name": "Hanzi",
     "slug": "hanzi",
-    "version": "1.2.1",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "hanzi",
