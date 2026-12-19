@@ -3,10 +3,9 @@ import { Alert, Pressable, Text, View } from 'react-native';
 import { VOCAB_DB } from '../../data';
 import { formatHskLevelTitle, vocabHskForDisplayLevel } from '../constants/config';
 import { pressFeedback, styles } from '../styles/appStyles';
-import { remainingReviews } from '../utils/studyProgress';
 
 export default function LevelCard({
-  level, theme, levelStats, unlockedLevels, todayStats, dailyGoal, reviewCap,
+  level, theme, levelStats, unlockedLevels, todayStats, dailyGoal,
   unlockLevelEarly, startQuiz,
 }) {
   const dataHsk = vocabHskForDisplayLevel(level);
@@ -16,7 +15,6 @@ export default function LevelCard({
   const canAccessContent = !lockedByProgression;
   const progress = total > 0 ? (learned / total) * 100 : 0;
   const dueCount = levelStats.dueByLevel[dataHsk] || 0;
-  const reviewCount = Math.min(dueCount, remainingReviews(todayStats, reviewCap));
   const learnedToday = todayStats.levelCounts[level] || 0;
   const remainingQuota = Math.max(0, dailyGoal - learnedToday);
   const totalUnlearned = total - learned;
@@ -27,7 +25,7 @@ export default function LevelCard({
 
   const sealColor = canAccessContent ? theme.primary : theme.subtext;
   const learnInk = learnCount > 0 ? theme.onPrimary : theme.subtext;
-  const reviewInk = reviewCount > 0 ? theme.reviewBtn : theme.subtext;
+  const reviewInk = dueCount > 0 ? theme.reviewBtn : theme.subtext;
 
   return (
     <View style={[styles.card, { backgroundColor: canAccessContent ? theme.card : theme.bg, borderColor: theme.border }]}>
@@ -67,11 +65,11 @@ export default function LevelCard({
               <Text style={[styles.actionBtnText, { color: learnInk }]}>Learn · {learnCount}</Text>
             </Pressable>
             <Pressable
-              style={pressFeedback([styles.actionBtn, { backgroundColor: reviewCount > 0 ? theme.successBg : theme.bg }])}
+              style={pressFeedback([styles.actionBtn, { backgroundColor: dueCount > 0 ? theme.successBg : theme.bg }])}
               onPress={() => dueCount > 0 ? startQuiz(level, 'review') : Alert.alert('No Reviews', 'No words due for review right now.')}
             >
               <RefreshCw size={16} color={reviewInk} />
-              <Text style={[styles.actionBtnText, { color: reviewInk }]}>Review · {reviewCount}</Text>
+              <Text style={[styles.actionBtnText, { color: reviewInk }]}>Review · {dueCount}</Text>
             </Pressable>
           </View>
           <Pressable

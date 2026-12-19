@@ -53,7 +53,6 @@ import {
   loadStudyStreak,
   loadUnlockedLevels,
   recordStudySessionComplete,
-  remainingReviews,
   resolveDisplayStreak,
 } from './src/utils/studyProgress';
 import { useSpeech } from './src/utils/tts';
@@ -972,12 +971,7 @@ export default function App() {
     } else if (mode === 'review') {
       try {
         const hsk = vocabHskForDisplayLevel(level);
-        const remaining = remainingReviews(dailyStatsForToday(dailyStats), reviewCap);
-        if (!remaining) {
-          Alert.alert('Daily review cap reached', 'You have finished today?s reviews across all levels.');
-          return;
-        }
-        const due = await fetchDueReviews(db, Math.min(SESSION_WORD_CAP, remaining), hsk, getTodayString(), vocabById);
+        const due = await fetchDueReviews(db, reviewCap, hsk, getTodayString(), vocabById);
         if (launch !== quizLaunchSeqRef.current) return;
         fullQueue = shuffleArray(due.map((w) => ({ ...w, def: cleanDefinition(w.def) })));
       } catch (e) {
@@ -1239,7 +1233,6 @@ export default function App() {
         levelStats={levelStats}
         unlockedLevels={unlockedLevels}
         dailyGoal={dailyGoal}
-        reviewCap={reviewCap}
         unlockLevelEarly={unlockLevelEarly}
         startQuiz={startQuiz}
         showAboutModal={showAboutModal}

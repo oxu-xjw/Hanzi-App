@@ -8,7 +8,7 @@ import LevelCard from '../components/LevelCard';
 
 export default function DashboardScreen({
   theme, todayStats, streak, userStats, levelStats, unlockedLevels,
-  dailyGoal, reviewCap, unlockLevelEarly, startQuiz, settingsModal,
+  dailyGoal, unlockLevelEarly, startQuiz, settingsModal,
   showAboutModal, onCloseAbout, onOpenDictionary, onOpenSettings,
 }) {
   return (
@@ -122,7 +122,6 @@ export default function DashboardScreen({
               unlockedLevels={unlockedLevels}
               todayStats={todayStats}
               dailyGoal={dailyGoal}
-              reviewCap={reviewCap}
               unlockLevelEarly={unlockLevelEarly}
               startQuiz={startQuiz}
             />

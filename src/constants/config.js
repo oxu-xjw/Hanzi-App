@@ -11,7 +11,7 @@ export const formatHskLevelTitle = (displayLevel) => {
 };
 
 export const APP_VERSION = Constants.expoConfig?.version ?? Constants.manifest2?.extra?.expoClient?.version ?? '—';
-/** Maximum distinct cards in a Learn or Review session, before retries. */
+/** Maximum distinct cards in a Learn session only, before retries. */
 export const SESSION_WORD_CAP = 10;
 
 export const THEME_KEY = '@hsk_theme_name_v9';

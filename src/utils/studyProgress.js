@@ -18,10 +18,6 @@ export function dailyStatsForToday(stats) {
   };
 }
 
-export function remainingReviews(stats, cap) {
-  return Math.max(0, cap - stats.reviewCount);
-}
-
 export function countCompletedSession(stats, mode, level, count) {
   const today = dailyStatsForToday(stats);
   if (mode === 'review') return { ...today, reviewCount: today.reviewCount + count };

@@ -6,7 +6,6 @@ import {
   HSK_DISPLAY_LEVELS,
   LEARN_PRESETS,
   REVIEW_PRESETS,
-  SESSION_WORD_CAP,
   formatHskLevelTitle,
 } from '../constants/config';
 import ThemeBackdrop from '../components/ThemeBackdrop';
@@ -162,11 +161,11 @@ export default function SettingsScreen({
 
         <View style={section}>
           <Text style={[styles.sectionTitle, { color: theme.text }]}>
-            Daily review cap
+            Reviews per session
           </Text>
-          <Text style={[styles.caption, { color: theme.subtext }]}>Across all levels, up to {SESSION_WORD_CAP} cards per session</Text>
+          <Text style={[styles.caption, { color: theme.subtext }]}>Start another session whenever more cards are due.</Text>
           <View style={{ flexDirection: 'row', gap: 6 }}>
-            {['10', '20', '50', 'Custom'].map((cap) => {
+            {[...REVIEW_PRESETS.map(String), 'Custom'].map((cap) => {
               const selected = reviewTab === cap;
               return (
                 <TouchableOpacity
@@ -198,7 +197,7 @@ export default function SettingsScreen({
                 color: theme.text,
               }}
               keyboardType="number-pad"
-              placeholder="Custom review cap…"
+              placeholder="Custom session size…"
               placeholderTextColor={theme.subtext}
               value={reviewCustom}
               onChangeText={setReviewCustom}
@@ -288,7 +287,7 @@ export default function SettingsScreen({
             }}
             activeOpacity={0.88}
           >
-            <Text style={{ color: theme.text, textAlign: 'center', fontWeight: '600' }}>Reset {"today's"} Learn and Review counts</Text>
+            <Text style={{ color: theme.text, textAlign: 'center', fontWeight: '600' }}>Reset {"today's"} Learn count</Text>
           </TouchableOpacity>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
             {HSK_DISPLAY_LEVELS.map((level) => (

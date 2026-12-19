@@ -211,7 +211,7 @@ export const fetchDueReviews = async (db, limit, hskLevel, todayYmd, vocabById) 
     params.push(hskLevel);
   }
   // Old vocabulary IDs must not consume slots in the requested batch.
-  sql += ` ORDER BY substr(trim(next_review_date), 1, 10) ASC, word_id ASC`;
+  sql += ` ORDER BY substr(trim(next_review_date), 1, 10) ASC, RANDOM()`;
   const rows = await db.getAllAsync(sql, params);
   const out = [];
   for (const r of rows) {
